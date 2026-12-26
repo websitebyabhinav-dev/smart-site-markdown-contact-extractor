@@ -18,41 +18,53 @@
             "title": "Maximum pages",
             "type": "integer",
             "description": "Hard limit on page attempts across this run.",
+            "editor": "number",
             "default": 50,
             "minimum": 1,
             "maximum": 10000
         },
         "max_depth": {
             "title": "Maximum link depth",
+            "description": "Maximum number of link-following levels from the start URLs.",
             "type": "integer",
+            "editor": "number",
             "default": 2,
             "minimum": 0,
             "maximum": 20
         },
         "include_subdomains": {
             "title": "Include subdomains",
+            "description": "Allow crawling hosts beneath the start URL domains.",
             "type": "boolean",
+            "editor": "checkbox",
             "default": false
         },
         "respect_robots_txt": {
             "title": "Respect robots.txt",
+            "description": "Skip pages disallowed for crawlers by the site's robots.txt rules.",
             "type": "boolean",
+            "editor": "checkbox",
             "default": true
         },
         "enable_playwright_fallback": {
             "title": "Enable Playwright fallback",
             "description": "Render likely JavaScript shells using Chromium after an HTTP fetch.",
             "type": "boolean",
+            "editor": "checkbox",
             "default": false
         },
         "extract_contacts": {
             "title": "Extract public business contacts",
+            "description": "Extract publicly listed business emails, phone numbers, and social profiles.",
             "type": "boolean",
+            "editor": "checkbox",
             "default": true
         },
         "output_mode": {
             "title": "Output mode",
+            "description": "Choose whether output omits chunks or includes them for retrieval workflows.",
             "type": "string",
+            "editor": "select",
             "enum": ["compact", "rag_chunks", "full"],
             "enumTitles": ["Compact", "RAG chunks", "Full"],
             "default": "compact"
@@ -62,6 +74,7 @@
             "type": "integer",
             "description": "Streaming response limit; oversized responses are recorded as failures.",
             "default": 2000000,
+            "editor": "number",
             "minimum": 65536,
             "maximum": 20000000
         },
@@ -72,30 +85,57 @@
             "editor": "proxy",
             "default": {"useApifyProxy": false},
             "properties": {
-                "useApifyProxy": {"type": "boolean", "default": false},
-                "apifyProxyGroups": {"type": "array", "items": {"type": "string"}},
-                "apifyProxyCountry": {"type": "string"},
-                "proxyUrl": {"type": "string"}
-            },
-            "additionalProperties": false
+                "useApifyProxy": {
+                    "title": "Use Apify Proxy",
+                    "description": "Route requests through the Apify proxy network.",
+                    "type": "boolean",
+                    "editor": "checkbox",
+                    "default": false
+                },
+                "apifyProxyGroups": {
+                    "title": "Proxy groups",
+                    "description": "Optional Apify proxy groups to use for requests.",
+                    "type": "array",
+                    "editor": "stringList",
+                    "items": {"type": "string"}
+                },
+                "apifyProxyCountry": {
+                    "title": "Proxy country",
+                    "description": "Optional two-letter country code for Apify Proxy.",
+                    "type": "string",
+                    "editor": "textfield"
+                },
+                "proxyUrl": {
+                    "title": "Custom proxy URL",
+                    "description": "Optional proxy URL to use instead of Apify Proxy.",
+                    "type": "string",
+                    "editor": "textfield"
+                }
+            }
         },
         "request_timeout_seconds": {
             "title": "Request timeout",
+            "description": "Maximum time to wait for an individual page request, in seconds.",
             "type": "number",
+            "editor": "number",
             "default": 30,
             "minimum": 2,
             "maximum": 120
         },
         "max_concurrency": {
             "title": "Maximum concurrency",
+            "description": "Maximum number of page fetches to process concurrently.",
             "type": "integer",
+            "editor": "number",
             "default": 5,
             "minimum": 1,
             "maximum": 20
         },
         "domain_delay_seconds": {
             "title": "Per-domain delay",
+            "description": "Minimum delay between requests sent to the same domain, in seconds.",
             "type": "number",
+            "editor": "number",
             "default": 1,
             "minimum": 0,
             "maximum": 30
