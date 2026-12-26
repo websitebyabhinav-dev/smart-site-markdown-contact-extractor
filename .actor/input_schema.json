@@ -11,8 +11,8 @@
             "type": "array",
             "description": "Public HTTP(S) pages where crawling starts.",
             "editor": "stringList",
-            "minItems": 1,
-            "items": {"type": "string", "format": "uri"}
+            "default": [],
+            "items": {"type": "string"}
         },
         "max_pages": {
             "title": "Maximum pages",
