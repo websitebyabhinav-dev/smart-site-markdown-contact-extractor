@@ -1,13 +1,13 @@
 {
     "actorSpecification": 1,
-    "fields": [
-        {"name": "url", "title": "URL", "type": "string"},
-        {"name": "title", "title": "Title", "type": "string"},
-        {"name": "domain", "title": "Domain", "type": "string"},
-        {"name": "status_code", "title": "HTTP status", "type": "number"},
-        {"name": "estimated_tokens", "title": "Estimated tokens", "type": "number"},
-        {"name": "is_duplicate", "title": "Duplicate", "type": "boolean"}
-    ],
+    "fields": {
+        "url": {"title": "URL", "type": "string"},
+        "title": {"title": "Title", "type": "string"},
+        "domain": {"title": "Domain", "type": "string"},
+        "status_code": {"title": "HTTP status", "type": "number"},
+        "estimated_tokens": {"title": "Estimated tokens", "type": "number"},
+        "is_duplicate": {"title": "Duplicate", "type": "boolean"}
+    },
     "views": {
         "overview": {
             "title": "Page overview",
