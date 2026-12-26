@@ -1,18 +1,32 @@
 {
-    "actorSpecification": 1,
-    "fields": {
-        "url": {"title": "URL", "type": "string"},
-        "title": {"title": "Title", "type": "string"},
-        "domain": {"title": "Domain", "type": "string"},
-        "status_code": {"title": "HTTP status", "type": "number"},
-        "estimated_tokens": {"title": "Estimated tokens", "type": "number"},
-        "is_duplicate": {"title": "Duplicate", "type": "boolean"}
-    },
-    "views": {
-        "overview": {
-            "title": "Page overview",
-            "transformation": {"fields": ["url", "title", "domain", "status_code", "estimated_tokens", "is_duplicate"]},
-            "display": {"component": "table", "columns": ["url", "title", "domain", "status_code", "estimated_tokens", "is_duplicate"]}
-        }
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "title": "URL" },
+      "domain": { "type": "string", "title": "Domain" },
+      "status_code": { "type": "integer", "title": "HTTP Status" },
+      "estimated_tokens": { "type": "integer", "title": "Estimated Tokens" },
+      "markdown": { "type": "string", "title": "Extracted Markdown" },
+      "is_duplicate": { "type": "boolean", "title": "Is Duplicate" }
     }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["url", "domain", "status_code", "estimated_tokens", "is_duplicate"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "domain": { "label": "Domain", "format": "text" },
+          "status_code": { "label": "Status", "format": "number" },
+          "estimated_tokens": { "label": "Tokens", "format": "number" },
+          "is_duplicate": { "label": "Duplicate", "format": "boolean" }
+        }
+      }
+    }
+  }
 }
