@@ -1,0 +1,36 @@
+{
+    "actorSpecification": 1,
+    "name": "smart-site-markdown-contact-extractor",
+    "title": "Smart Site Markdown & Contact Extractor",
+    "description": "Crawl public websites, extract clean Markdown, structured metadata, and public business contact signals.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "dockerfile": "../Dockerfile",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "usesStandbyMode": false,
+    "isPublic": true,
+    "actorPricing": {
+        "pricingModel": "PAY_PER_EVENT",
+        "pricePerUnitUsd": 0.005,
+        "unitName": "event",
+        "eventDefinitions": {
+            "page-extracted": {
+                "title": "Page extracted",
+                "description": "A unique page with non-empty Markdown was saved."
+            },
+            "contact-bundle-found": {
+                "title": "Business contact bundle found",
+                "description": "A saved page contains at least one public business email, phone number, or social profile."
+            }
+        }
+    },
+    "actorDefaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 3600
+    }
+}

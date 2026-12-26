@@ -1,0 +1,104 @@
+{
+    "title": "Smart Site Markdown & Contact Extractor",
+    "description": "Fetches public pages over HTTP first, optionally renders JavaScript pages, and emits Markdown and business contact data.",
+    "type": "object",
+    "schemaVersion": 1,
+    "required": ["start_urls"],
+    "additionalProperties": false,
+    "properties": {
+        "start_urls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "Public HTTP(S) pages where crawling starts.",
+            "editor": "stringList",
+            "minItems": 1,
+            "items": {"type": "string", "format": "uri"}
+        },
+        "max_pages": {
+            "title": "Maximum pages",
+            "type": "integer",
+            "description": "Hard limit on page attempts across this run.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "max_depth": {
+            "title": "Maximum link depth",
+            "type": "integer",
+            "default": 2,
+            "minimum": 0,
+            "maximum": 20
+        },
+        "include_subdomains": {
+            "title": "Include subdomains",
+            "type": "boolean",
+            "default": false
+        },
+        "respect_robots_txt": {
+            "title": "Respect robots.txt",
+            "type": "boolean",
+            "default": true
+        },
+        "enable_playwright_fallback": {
+            "title": "Enable Playwright fallback",
+            "description": "Render likely JavaScript shells using Chromium after an HTTP fetch.",
+            "type": "boolean",
+            "default": false
+        },
+        "extract_contacts": {
+            "title": "Extract public business contacts",
+            "type": "boolean",
+            "default": true
+        },
+        "output_mode": {
+            "title": "Output mode",
+            "type": "string",
+            "enum": ["compact", "rag_chunks", "full"],
+            "enumTitles": ["Compact", "RAG chunks", "Full"],
+            "default": "compact"
+        },
+        "max_bytes_per_page": {
+            "title": "Maximum response bytes per page",
+            "type": "integer",
+            "description": "Streaming response limit; oversized responses are recorded as failures.",
+            "default": 2000000,
+            "minimum": 65536,
+            "maximum": 20000000
+        },
+        "proxy_configuration": {
+            "title": "Proxy configuration",
+            "description": "Apify proxy settings or a proxy URL. Apify proxy is used when configured.",
+            "type": "object",
+            "editor": "proxy",
+            "default": {"useApifyProxy": false},
+            "properties": {
+                "useApifyProxy": {"type": "boolean", "default": false},
+                "apifyProxyGroups": {"type": "array", "items": {"type": "string"}},
+                "apifyProxyCountry": {"type": "string"},
+                "proxyUrl": {"type": "string"}
+            },
+            "additionalProperties": false
+        },
+        "request_timeout_seconds": {
+            "title": "Request timeout",
+            "type": "number",
+            "default": 30,
+            "minimum": 2,
+            "maximum": 120
+        },
+        "max_concurrency": {
+            "title": "Maximum concurrency",
+            "type": "integer",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20
+        },
+        "domain_delay_seconds": {
+            "title": "Per-domain delay",
+            "type": "number",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 30
+        }
+    }
+}

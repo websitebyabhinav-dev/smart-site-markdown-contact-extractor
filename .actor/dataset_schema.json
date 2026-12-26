@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "fields": [
+        {"name": "url", "title": "URL", "type": "string"},
+        {"name": "title", "title": "Title", "type": "string"},
+        {"name": "domain", "title": "Domain", "type": "string"},
+        {"name": "status_code", "title": "HTTP status", "type": "number"},
+        {"name": "estimated_tokens", "title": "Estimated tokens", "type": "number"},
+        {"name": "is_duplicate", "title": "Duplicate", "type": "boolean"}
+    ],
+    "views": {
+        "overview": {
+            "title": "Page overview",
+            "transformation": {"fields": ["url", "title", "domain", "status_code", "estimated_tokens", "is_duplicate"]},
+            "display": {"component": "table", "columns": ["url", "title", "domain", "status_code", "estimated_tokens", "is_duplicate"]}
+        }
+    }
+}
