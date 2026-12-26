@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
@@ -55,6 +56,23 @@ def _is_in_scope(url: str, roots: set[str], include_subdomains: bool) -> bool:
     return any(host == root or (include_subdomains and host.endswith("." + root)) for root in roots)
 
 
+def _normalize_input_urls(raw_input: object) -> object:
+    if not isinstance(raw_input, dict):
+        return raw_input
+    normalized = dict(raw_input)
+    urls = normalized.get("start_urls")
+    if isinstance(urls, list):
+        normalized_urls: list[str] = []
+        for entry in urls:
+            if isinstance(entry, dict):
+                entry = entry.get("url")
+            if not isinstance(entry, str):
+                raise ValueError("Each start_urls entry must be a URL string or an object containing a URL string")
+            normalized_urls.append(entry)
+        normalized["start_urls"] = normalized_urls
+    return normalized
+
+
 async def _fetch_extract(crawler: SiteCrawler, url: str, get_contacts: bool) -> tuple[FetchResult, dict[str, object] | None]:
     fetched = await crawler.fetch(url)
     if fetched.error:
@@ -94,10 +112,11 @@ async def main() -> None:
 
     Actor.on(Event.ABORTING, handle_aborting)
     try:
-        raw_input = await Actor.get_input() or {}
+        raw_input = _normalize_input_urls(await Actor.get_input() or {})
         config = ActorInput.model_validate(raw_input)
-        proxy_url = config.proxy_configuration.get("proxyUrl")
-        if config.proxy_configuration.get("useApifyProxy"):
+        proxy_url = None
+        use_apify_proxy = config.proxy_configuration.get("useApifyProxy", True)
+        if use_apify_proxy and (Actor.is_at_home() or os.getenv("APIFY_TOKEN")):
             proxy = await Actor.create_proxy_configuration(
                 groups=config.proxy_configuration.get("apifyProxyGroups") or None,
                 country_code=config.proxy_configuration.get("apifyProxyCountry") or None,
@@ -105,8 +124,8 @@ async def main() -> None:
             if proxy is None:
                 raise ValueError("Apify proxy configuration could not be initialized")
             proxy_url = await proxy.new_url()
-        if proxy_url is not None and not isinstance(proxy_url, str):
-            raise ValueError("proxy_configuration.proxyUrl must be a string")
+        elif use_apify_proxy:
+            logger.info("apify_proxy_disabled_for_local_run_without_token")
 
         crawler = SiteCrawler(
             timeout=config.request_timeout_seconds,
@@ -250,8 +269,20 @@ async def main() -> None:
                     failure_reasons = stats["failure_reasons"]
                     failure_reasons["EmptyContent"] = failure_reasons.get("EmptyContent", 0) + 1
 
+                meaningful = bool(str(document["markdown"]).strip())
+                charge_page = meaningful and not duplicate
+                page_charge_limit_reached = False
                 try:
-                    await Actor.push_data(record)
+                    charge_result = (
+                        await Actor.push_data(record, charged_event_name="page-extracted")
+                        if charge_page
+                        else await Actor.push_data(record)
+                    )
+                    if charge_result is not None and charge_result.event_charge_limit_reached:
+                        page_charge_limit_reached = True
+                        if charge_result.charged_count == 0:
+                            await Actor.push_data(record)
+                        stopping.set()
                 except Exception:
                     logger.exception("page_record_write_failed", extra={"url": fetched.final_url})
                     failed_for_resume.append((url, depth))
@@ -277,7 +308,6 @@ async def main() -> None:
 
                 if fetched.engine == "playwright":
                     stats["fallback_count"] += 1
-                meaningful = bool(str(document["markdown"]).strip())
                 if meaningful:
                     stats["pages_succeeded"] += 1
                 if duplicate:
@@ -292,14 +322,8 @@ async def main() -> None:
                 contact_keys.extend(f"social:{kind}:{item}" for kind, values in socials.items() for item in values)
                 unique_contacts.update(contact_keys)
 
-                if meaningful and not duplicate:
+                if meaningful and not duplicate and not page_charge_limit_reached:
                     try:
-                        await guard.charge_saved(
-                            "page-extracted",
-                            f"page:{canonicalize_url(fetched.final_url)}",
-                            saved=True,
-                            meaningful=True,
-                        )
                         if contact_keys:
                             await guard.charge_saved(
                                 "contact-bundle-found",

@@ -4,14 +4,13 @@
     "type": "object",
     "schemaVersion": 1,
     "required": ["start_urls"],
-    "additionalProperties": false,
     "properties": {
         "start_urls": {
             "title": "Start URLs",
             "type": "array",
             "description": "Public HTTP(S) pages where crawling starts.",
             "editor": "stringList",
-            "default": [],
+            "prefill": ["https://example.com"],
             "items": {"type": "string"}
         },
         "max_pages": {
@@ -79,39 +78,11 @@
             "maximum": 20000000
         },
         "proxy_configuration": {
-            "title": "Proxy configuration",
-            "description": "Apify proxy settings or a proxy URL. Apify proxy is used when configured.",
+            "title": "Proxy Configuration",
+            "description": "Configure Apify Proxy settings for fetching pages.",
             "type": "object",
             "editor": "proxy",
-            "default": {"useApifyProxy": false},
-            "properties": {
-                "useApifyProxy": {
-                    "title": "Use Apify Proxy",
-                    "description": "Route requests through the Apify proxy network.",
-                    "type": "boolean",
-                    "editor": "checkbox",
-                    "default": false
-                },
-                "apifyProxyGroups": {
-                    "title": "Proxy groups",
-                    "description": "Optional Apify proxy groups to use for requests.",
-                    "type": "array",
-                    "editor": "stringList",
-                    "items": {"type": "string"}
-                },
-                "apifyProxyCountry": {
-                    "title": "Proxy country",
-                    "description": "Optional two-letter country code for Apify Proxy.",
-                    "type": "string",
-                    "editor": "textfield"
-                },
-                "proxyUrl": {
-                    "title": "Custom proxy URL",
-                    "description": "Optional proxy URL to use instead of Apify Proxy.",
-                    "type": "string",
-                    "editor": "textfield"
-                }
-            }
+            "default": {"useApifyProxy": true}
         },
         "request_timeout_seconds": {
             "title": "Request timeout",

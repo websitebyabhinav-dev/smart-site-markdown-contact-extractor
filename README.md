@@ -31,7 +31,7 @@ We build dependable tools for teams.
 
 `start_urls` is required. `max_pages` (50), `max_depth` (2), and `max_concurrency` (5) provide conservative defaults. Requests are capped at 2 MB per page. Set `include_subdomains` to crawl sibling subdomains, `enable_playwright_fallback` to render likely JS-only pages, or choose `rag_chunks` / `full` to include section chunks.
 
-Provide an Apify proxy through `proxy_configuration` when your run needs one. The Actor accepts Apify proxy settings (`useApifyProxy`, groups, country) or an explicit `proxyUrl`. Run only against websites you are authorized to access, and follow the site’s terms and applicable privacy rules.
+Apify Proxy is enabled by default through the standard `proxy_configuration` input; turn it off in the input when it is not needed. Run only against websites you are authorized to access, and follow the site’s terms and applicable privacy rules.
 
 ## Output
 
@@ -41,9 +41,9 @@ One dataset item is emitted for each processed page, including errors. Every ite
 
 ## Pay per event
 
-The Actor charges only after a successful dataset write. Empty Markdown, failed requests, and duplicate content are not charged.
+To enable pay-per-event billing, select the PAY_PER_EVENT pricing model in the Apify Actor monetization settings and configure the `page-extracted` and `contact-bundle-found` event names there. Event prices are managed by the Apify platform, not the source manifest. The Actor charges only after a successful dataset write. Empty Markdown, failed requests, and duplicate content are not charged.
 
-| Event | When it is charged | Price per event |
+| Event | When it is charged | Suggested price per event |
 | --- | --- | ---: |
 | `page-extracted` | A unique page with non-empty Markdown is saved | $0.005 |
 | `contact-bundle-found` | That saved page includes at least one email, phone, or social profile | $0.005 |
@@ -89,7 +89,7 @@ Expose the Actor through an Apify MCP server or your MCP tool bridge, passing th
 ## Run locally
 
 ```bash
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e '.[test]'
 playwright install chromium

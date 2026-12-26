@@ -66,10 +66,13 @@ class ChargingGuard:
                 return False
             charged_count = getattr(result, "charged_count", 1)
             limit_reached = getattr(result, "event_charge_limit_reached", False)
-            if charged_count < 1:
+            if charged_count < 1 and limit_reached:
                 self.limit_reached = True
                 logger.warning("charge_limit_reached", extra={"event_name": event_name})
                 raise ChargeLimitReached(f"No {event_name} events remain within the run charge limit")
+            if charged_count < 1:
+                logger.info("event_not_charged", extra={"event_name": event_name})
+                return False
             self._charged.add(event_key)
             await self._set_value("CHARGED_EVENTS", sorted(self._charged))
             if limit_reached:

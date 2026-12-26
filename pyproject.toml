@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "smart-site-markdown-contact-extractor"
 version = "0.1.0"
 description = "Resilient Apify Actor for site Markdown, metadata, and public business contact extraction."
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.11,<3.12"
 dependencies = [
     "apify==2.7.1",
     "apify-client==1.11.0",

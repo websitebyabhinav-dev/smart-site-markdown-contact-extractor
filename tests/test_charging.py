@@ -60,3 +60,20 @@ async def test_sdk_charge_result_stops_after_last_allowed_event():
         await guard.charge_saved("page-extracted", "page:1", saved=True, meaningful=True)
     assert guard.limit_reached
     assert "page:1" in store.values["CHARGED_EVENTS"]
+
+
+@pytest.mark.asyncio
+async def test_non_ppe_charge_result_does_not_stop_or_fail_run():
+    store = MemoryStore()
+
+    class Result:
+        charged_count = 0
+        event_charge_limit_reached = False
+
+    async def charge(_event_name, _count):
+        return Result()
+
+    guard = ChargingGuard(charge, store.get, store.set, enabled=True)
+    assert not await guard.charge_saved("contact-bundle-found", "contacts:1", saved=True, meaningful=True)
+    assert not guard.limit_reached
+    assert "CHARGED_EVENTS" not in store.values

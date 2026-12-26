@@ -1,76 +1,12 @@
 {
-    "actorSpecification": 1,
+    "actorOutputSchemaVersion": 1,
     "title": "Extracted website pages",
     "description": "Page content, crawl diagnostics, metadata, and public business contact signals.",
     "properties": {
-        "url": {"type": "string", "format": "uri"},
-        "canonical_url": {"type": ["string", "null"]},
-        "domain": {"type": "string"},
-        "status_code": {"type": ["integer", "null"]},
-        "fetch_engine": {"type": ["string", "null"], "enum": ["http", "playwright", null]},
-        "title": {"type": ["string", "null"]},
-        "description": {"type": ["string", "null"]},
-        "language": {"type": ["string", "null"]},
-        "markdown": {"type": "string"},
-        "markdown_chars": {"type": "integer"},
-        "estimated_tokens": {"type": "integer"},
-        "chunks": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "heading": {"type": "string"},
-                    "text": {"type": "string"},
-                    "estimated_tokens": {"type": "integer"}
-                },
-                "required": ["heading", "text", "estimated_tokens"],
-                "additionalProperties": false
-            }
-        },
-        "contacts": {
-            "type": "object",
-            "properties": {
-                "emails": {"type": "array", "items": {"type": "string"}},
-                "phones": {"type": "array", "items": {"type": "string"}},
-                "socials": {
-                    "type": "object",
-                    "additionalProperties": {"type": "array", "items": {"type": "string"}}
-                },
-                "schema_org_names": {"type": "array", "items": {"type": "string"}}
-            },
-            "required": ["emails", "phones", "socials", "schema_org_names"],
-            "additionalProperties": false
-        },
-        "tech_signals": {"type": "array", "items": {"type": "string"}},
-        "content_hash": {"type": ["string", "null"]},
-        "is_duplicate": {"type": "boolean"},
-        "crawled_at": {"type": "string", "format": "date-time"},
-        "error": {
-            "type": "object",
-            "properties": {
-                "type": {"type": "string"},
-                "message": {"type": "string"}
-            },
-            "required": ["type", "message"],
-            "additionalProperties": false
-        }
-    },
-    "required": [
-        "url", "canonical_url", "domain", "status_code", "fetch_engine", "title",
-        "description", "language", "markdown", "markdown_chars", "estimated_tokens",
-        "chunks", "contacts", "tech_signals", "content_hash", "is_duplicate", "crawled_at"
-    ],
-    "schema": {"type": "object", "additionalProperties": true},
-    "views": {
-        "pages": {
-            "title": "Pages",
-            "transformation": {
-                "fields": ["url", "title", "description", "domain", "status_code", "estimated_tokens", "is_duplicate"]
-            },
-            "display": {
-                "component": "table",
-                "columns": ["url", "title", "domain", "status_code", "estimated_tokens", "is_duplicate"]
-            }
+        "dataset": {
+            "type": "string",
+            "title": "Results",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
         }
     }
 }
